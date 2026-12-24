@@ -11,16 +11,18 @@ export default async function List({
   const { data, meta } = catalogue(q, Math.max(1, parseInt(page || "1") || 1));
   return (
     <>
-      <h1>Study rooms</h1>
-      <form className="search">
-        <input
-          aria-label="Search rooms"
-          name="q"
-          defaultValue={q}
-          placeholder="Room, building or equipment"
-        />
-        <button className="action">Search</button>
-      </form>
+      <div className="sectionTitle catalogue">
+        <h1>Study rooms</h1>
+        <form className="search">
+          <input
+            aria-label="Search rooms"
+            name="q"
+            defaultValue={q}
+            placeholder="Room, building or equipment"
+          />
+          <button className="action">Search</button>
+        </form>
+      </div>
       <p>{meta.total} rooms found</p>
       <section className="cards">
         {data.map((r) => (

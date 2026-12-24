@@ -2,19 +2,19 @@
 > campus@1.0.0 test
 > jest --runInBand && playwright test
 
+PASS tests/components.test.jsx (8.054 s)
 PASS tests/health.test.jsx
-{"level":30,"time":1798137944915,"pid":13228,"hostname":"Habib","correlationId":null,"path":"/api/health","method":"GET","msg":"request started"}
-{"level":30,"time":1798137944920,"pid":13228,"hostname":"Habib","correlationId":null,"path":"/api/health","method":"GET","status":503,"msg":"request completed"}
-PASS tests/components.test.jsx (5.053 s)
 
 Test Suites: 2 passed, 2 total
 Tests:       3 passed, 3 total
 Snapshots:   0 total
-Time:        7.849 s
+Time:        10.754 s
 Ran all test suites.
+{"level":30,"time":1798138674226,"pid":17020,"hostname":"Habib","correlationId":null,"path":"/api/health","method":"GET","msg":"request started"}
+{"level":30,"time":1798138674232,"pid":17020,"hostname":"Habib","correlationId":null,"path":"/api/health","method":"GET","status":503,"msg":"request completed"}
 
 Running 1 test using 1 worker
 
-  ok 1 tests\booking.spec.ts:2:5 › Student books a room and a conflict rolls back (3.1s)
+  ok 1 tests\booking.spec.ts:2:5 › Student books a room and a conflict rolls back (5.2s)
 
-  1 passed (9.7s)
+  1 passed (10.1s)

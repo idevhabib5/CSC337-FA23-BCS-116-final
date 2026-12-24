@@ -15,7 +15,7 @@ export default async function Detail({
     <>
       <Link href="/resources">← All rooms</Link>
       <section className="detail">
-        <img src={"/room" + (Number(id) % 4) + ".svg"} alt="" />
+        <img src={"/room" + id + ".jpg"} alt="" />
         <div>
           <p>
             {r.location} · Floor {r.floor}

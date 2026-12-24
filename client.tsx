@@ -216,10 +216,21 @@ function Board({ room, staff }: Props) {
               Could not load bookings. Retry
             </button>
           ) : (
-            !visible.length && <p>No bookings yet.</p>
+            !visible.length && (
+              <div className="empty">
+                <img src="/shelves.jpg" alt="" />
+                <h2>No bookings yet.</h2>
+                <p>
+                  {staff
+                    ? "Student requests will appear here for review."
+                    : "Choose a room and a time to make your first booking."}
+                </p>
+              </div>
+            )
           )}
           {visible.map((b) => (
             <article key={b.id}>
+              <img src={"/room" + b.room + ".jpg"} alt="" />
               <div>
                 <h2>{rooms.find((r) => r.id === b.room)?.name}</h2>
                 <p>

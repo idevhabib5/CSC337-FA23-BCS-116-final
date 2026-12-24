@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 test("Student books a room and a conflict rolls back", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", {waitUntil:"networkidle"});
   await page.screenshot({ path: "evidence/home.png", fullPage: true });
   await page.goto("/dashboard");
   await page.getByLabel("Username").fill("student1");
@@ -32,8 +32,9 @@ test("Student books a room and a conflict rolls back", async ({ page }) => {
   await submit.click();
   await expect(page.locator("form").getByRole("alert")).toContainText("already booked");
   await expect(page.locator("article")).toHaveCount(count);
-  await page.screenshot({ path: "evidence/dashboard.png", fullPage: true });
+  await page.waitForLoadState("networkidle"); await page.screenshot({ path: "evidence/dashboard.png", fullPage: true });
   await page.goto("/staff");
   await expect(page).toHaveURL(/dashboard/);
 });
+
 

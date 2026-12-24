@@ -23,6 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
         <footer>
           <span>COMSATS University Islamabad</span>
+          <small>Photos are illustrative.</small>
           <span>Habib Ur Rehman — FA23-BCS-116</span>
         </footer>
       </body>
