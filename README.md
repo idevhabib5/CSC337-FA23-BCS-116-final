@@ -1,6 +1,6 @@
 # Study Hall | Campus Resource Booking Service
 
-**[Open the live application](https://campus337-hur.vercel.app)** · **[Read the final report (PDF, 15 pages)](FA23-BCS-116_CSC337_Final_Report.pdf)** · [Check service health](https://campus337-hur.vercel.app/api/health)
+**[Open the live application](https://campus337-hur.vercel.app)** · **[Read the final report (PDF, 14 pages)](FA23-BCS-116_CSC337_Final_Report.pdf)** · [Check service health](https://campus337-hur.vercel.app/api/health)
 
 Study Hall lets students search 12 campus study rooms, reserve a time and track their bookings. Staff review requests and confirm reservations. PostgreSQL prevents two active bookings from overlapping in the same room.
 
