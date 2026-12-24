@@ -55,6 +55,7 @@ async function handle(req: NextRequest) {
     )
       return fail(403, "Invalid origin");
     const staff = user.role === "staff";
+    if (!staff && user.role !== "student") return fail(403, "Access denied");
     await init();
     if (method === "GET" && path === (staff ? "bookings" : "bookings/mine")) {
       const data = staff

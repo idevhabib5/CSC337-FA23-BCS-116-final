@@ -5,6 +5,7 @@ import {
   QueryClient,
   QueryClientProvider,
   useQuery,
+  useQueryClient,
   useMutation,
 } from "@tanstack/react-query";
 import { rooms, Booking, fmt } from "./rooms";
@@ -155,6 +156,7 @@ export function BookingForm({
   );
 }
 function Board({ room, staff }: Props) {
+  const cache = useQueryClient();
   const queryKey = ["bookings", !!staff];
   const q = useQuery<Booking[]>({
     queryKey,
@@ -170,19 +172,16 @@ function Board({ room, staff }: Props) {
             "PATCH",
           )
         : request("", b),
-    onSuccess: async () => {
-      await q.refetch();
+    onSuccess: (saved: Booking) => {
+      cache.setQueryData<Booking[]>(queryKey, (old = []) => [
+        saved,
+        ...old.filter((item) => item.id !== saved.id),
+      ]);
+      void cache.invalidateQueries({ queryKey });
     },
   });
   const list = q.data || [];
-  const pending =
-    !staff &&
-    m.isPending &&
-    !list.some(
-      (b) =>
-        b.room === m.variables.resourceId &&
-        Date.parse(b.starts) === Date.parse(m.variables.startTime),
-    );
+  const pending = !staff && m.isPending;
   const visible: Booking[] = pending
     ? [
         {
@@ -229,7 +228,7 @@ function Board({ room, staff }: Props) {
             )
           )}
           {visible.map((b) => (
-            <article key={b.id}>
+            <article key={b.id} data-booking-id={b.id}>
               <img src={"/room" + b.room + ".jpg"} alt="" />
               <div>
                 <h2>{rooms.find((r) => r.id === b.room)?.name}</h2>

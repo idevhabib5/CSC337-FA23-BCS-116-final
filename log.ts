@@ -2,7 +2,7 @@ import pino from "pino";
 const logger = pino();
 export async function logged(req: Request, run: () => Promise<Response>) {
   const log = logger.child({
-    correlationId: req.headers.get("x-correlation-id"),
+    correlationId: req.headers.get("x-correlation-id") || crypto.randomUUID(),
     path: new URL(req.url).pathname,
     method: req.method,
   });
