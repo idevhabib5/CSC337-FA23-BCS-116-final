@@ -1,0 +1,4 @@
+{"level":30,"time":1798137903695,"pid":25360,"hostname":"Habib","correlationId":"exam-FA23-BCS-116","path":"/api/health","method":"GET","msg":"request started"}
+{"level":30,"time":1798137903758,"pid":25360,"hostname":"Habib","correlationId":"exam-FA23-BCS-116","path":"/api/v1/resources","method":"GET","msg":"request started"}
+{"level":30,"time":1798137903865,"pid":25360,"hostname":"Habib","correlationId":"exam-FA23-BCS-116","path":"/api/v1/resources","method":"GET","status":200,"msg":"request completed"}
+{"level":30,"time":1798137903908,"pid":25360,"hostname":"Habib","correlationId":"exam-FA23-BCS-116","path":"/api/health","method":"GET","status":200,"msg":"request completed"}

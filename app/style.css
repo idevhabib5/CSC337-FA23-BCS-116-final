@@ -1,0 +1,281 @@
+@import "tailwindcss";
+:root {
+  --green: #133f34;
+  --paper: #faf9f3;
+  --line: #d6dbd0;
+}
+body {
+  background: var(--paper);
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+nav,
+main,
+footer {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+nav,
+footer,
+.brand,
+.action,
+.quick,
+.search,
+.quick form,
+.pair,
+article,
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+nav {
+  height: 84px;
+  gap: 34px;
+  font-weight: 600;
+}
+.brand {
+  margin-right: auto;
+  font-size: 25px;
+  letter-spacing: -1px;
+  gap: 10px;
+}
+.brand svg {
+  width: 34px;
+  height: 34px;
+}
+nav > :last-child,
+.pages a {
+  border: 1px solid;
+  border-radius: 30px;
+  padding: 9px 21px;
+}
+main {
+  flex: 1;
+  padding: 52px 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  font-size: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hero,
+.detail,
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  align-items: center;
+  gap: 4%;
+}
+.hero img,
+.detail img,
+.card img {
+  border-radius: 18px;
+  width: 100%;
+}
+.hero img {
+  border-radius: 47% 47% 16px 16px;
+  object-fit: cover;
+  aspect-ratio: 1.16;
+}
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+h1 {
+  font-size: clamp(40px, 4vw, 64px);
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: clamp(51px, 5.85vw, 86px);
+  margin: 23px 0;
+}
+p {
+  color: #51645c;
+  margin: 14px 0;
+  line-height: 1.55;
+}
+.hero p {
+  max-width: 400px;
+  font-size: 19px;
+}
+.hero .label {
+  font-size: 16px;
+  color: #9e4527;
+  font-weight: 600;
+}
+h2 {
+  font-size: 28px;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+a:hover,
+nav button:hover {
+  color: #b24b24;
+}
+.action,
+.pages [aria-current] {
+  display: inline-flex;
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-weight: 600;
+  justify-content: center;
+  font-size: 16px;
+}
+.action:hover {
+  background: #225f4d;
+  color: white;
+}
+.hero .action {
+  margin-top: 15px;
+}
+.quick {
+  background: #e6ebdd;
+  border-radius: 18px;
+  padding: 32px 40px;
+  margin-top: 48px;
+  justify-content: space-between;
+}
+.quick form,
+.search {
+  background: white;
+  border-radius: 40px;
+  padding: 6px 6px 6px 22px;
+  width: min(100%, 600px);
+  gap: 8px;
+}
+input,
+select {
+  border: 1px solid #bcc6bd;
+  padding: 12px;
+  border-radius: 9px;
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+  background: white;
+}
+.search input,
+.quick input {
+  border: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 24px;
+}
+.card img {
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  margin-bottom: 18px;
+}
+.card p {
+  margin: 6px 0;
+}
+.pages {
+  justify-content: center;
+  margin-top: 36px;
+}
+.panel {
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: grid;
+  gap: 18px;
+  background: white;
+  min-width: 0;
+}
+.login {
+  max-width: 440px;
+  margin: auto;
+}
+label {
+  font-weight: 600;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pair > * {
+  flex: 1;
+}
+.board {
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  align-items: start;
+}
+article {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+article div {
+  margin-right: auto;
+}
+[role="alert"] {
+  color: #a53419;
+}
+.detail {
+  margin-top: 32px;
+}
+@media (max-width: 780px) {
+  nav {
+    gap: 13px;
+    font-size: 14px;
+    height: 72px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  nav > :last-child {
+    padding: 8px 12px;
+  }
+  .hero,
+  .detail,
+  .board,
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  main {
+    padding: 28px 0;
+  }
+  .hero img {
+    aspect-ratio: 1.55;
+  }
+  .quick {
+    display: grid;
+    padding: 18px;
+    margin-top: 24px;
+  }
+  .quick svg {
+    display: none;
+  }
+  .action {
+    padding: 12px 17px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .hero h1 {
+    font-size: 12vw;
+  }
+  footer {
+    gap: 5px;
+  }
+}

@@ -1,0 +1,5 @@
+evidence
+tests
+test-results
+.env*
+*.log
